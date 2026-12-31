@@ -50,7 +50,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "一",
       title: "战略升维与分子公司拓展",
       enTitle: "STRATEGIC UPGRADE",
-      lead: "全域智能，先从战略与布局落笔。「1+4+N」锚定四大赛道；盐城、杭州子公司相继落子，让国产智能基座有了组织支点，也为技术突破铺开起点。",
+      lead: "全域智能，先从战略与布局落笔\n「1+4+N」锚定四大赛道\n盐城、杭州子公司相继落子\n让国产智能基座有了组织支点\n也为技术突破铺开起点",
       accent: "blue",
       cards: [
         {
@@ -88,7 +88,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "二",
       title: "技术基座与产品突破",
       enTitle: "TECH & PRODUCTS",
-      lead: "战略与布局落定，技术有了着力点。悦行200、畅行100与知微AI OS、知润模型集中亮相，悦行200-Pro与岚图玲珑智慧屏落地真实场景——底座变成可量产的产品，也赢得车企信任。",
+      lead: "战略与布局落定，技术有了着力点\n悦行200、畅行100与知微AI OS、知润模型集中亮相\n悦行200-Pro与岚图玲珑智慧屏落地真实场景\n底座变成可量产的产品，也赢得车企信任",
       accent: "cyan",
       cards: [
         {
@@ -105,7 +105,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "数据不出车",
           title: "智能体 OS 与知润模型",
           body: "Agent OS以主智能体为中枢\n统一调度全车资源\n知润端侧多模态模型专注本地实时理解\n低时延、低功耗、数据不出车\n推动从功能堆砌走向智能体重构",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/二-2_知微AIOS与知润模型/车展知微知润_07.jpg",
+          image: "assets/photos/custom_agent_os.jpg",
           photoNote: "知微 AI OS 与知润端侧模型发布海报",
           photoSize: "900×500"
         },
@@ -135,7 +135,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "三",
       title: "车企定点与智造交付",
       enTitle: "OEM & MANUFACTURING",
-      lead: "产品被认可，便进入交付的考场。东风柳汽、北汽定点接连落袋，大通商用车座舱量产；润芯微重庆工厂投产、自有SMT产线首件下线，让研发成果穿过产线走向用户，也为生态复用提供样本。",
+      lead: "产品被认可，便进入交付的考场\n东风柳汽、北汽定点接连落袋\n大通商用车座舱量产\n润芯微重庆工厂投产、自有SMT产线首件下线\n让研发成果穿过产线走向用户\n也为生态复用提供样本",
       accent: "blue",
       cards: [
         {
@@ -182,7 +182,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "四",
       title: "openvela 开源生态",
       enTitle: "OPENVELA ECOSYSTEM",
-      lead: "单车与单厂的能力，开放出来才能长成生态。Gemini-S1成为全球首款openvela官方认证开发板，产教融合与开发者大赛汇聚伙伴；生态越开放，越需要可信的质量背书。",
+      lead: "单车与单厂的能力，开放出来才能长成生态\nGemini-S1成为全球首款openvela官方认证开发板\n产教融合与开发者大赛汇聚伙伴\n生态越开放，越需要可信的质量背书",
       accent: "cyan",
       cards: [
         {
@@ -229,7 +229,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "五",
       title: "质量体系与年度荣誉",
       enTitle: "QUALITY & HONORS",
-      lead: "生态向外延伸，底气来自可被验证的标准。CNAS、CMMI 5级与ISO五项认证陆续落地，金球奖、金辑奖接踵而至；市场认可背后，是技术向人与社会延伸的更温润落点。",
+      lead: "生态向外延伸，底气来自可被验证的标准\nCNAS、CMMI 5级与ISO五项认证陆续落地\n金球奖、金辑奖接踵而至\n市场认可背后\n是技术向人与社会延伸的更温润落点",
       accent: "gold",
       cards: [
         {
@@ -278,7 +278,7 @@ window.ANNUAL_REVIEW_DATA = {
       cnIndex: "六",
       title: "社会责任与品牌同行",
       enTitle: "RESPONSIBILITY & BRAND",
-      lead: "标准的终点，是让技术回到人。两场教育金颁奖、APEC贸易部长会议零故障保障、环秀湖双年展的端侧AI对话，让国产智能走进教育、公共与城市文化，也铺就走向2027的新程。",
+      lead: "标准的终点，是让技术回到人\n两场教育金颁奖、APEC贸易部长会议零故障保障\n环秀湖双年展的端侧AI对话\n让国产智能走进教育、公共与城市文化\n也铺就走向2027的新程",
       accent: "warm",
       cards: [
         {

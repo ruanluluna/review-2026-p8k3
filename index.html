@@ -496,7 +496,7 @@
   }
   .chapter-block.align-right .chapter-watermark {
     right: auto;
-    left: 22px;
+    left: 6px;
   }
   .station-dot {
     display: inline-block;
@@ -510,15 +510,16 @@
   }
   .chapter-watermark {
     position: absolute;
-    top: 10px;
-    right: 22px;
+    top: 2px;
+    right: 6px;
+    padding: 8px 24px 10px 12px;
     font-size: 112px;
     font-weight: 900;
     font-style: italic;
-    line-height: 1;
+    line-height: 1.06;
     pointer-events: none;
     user-select: none;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
   }
   .part-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
   .part-no { font-size: 21px; font-weight: 700; font-style: italic; letter-spacing: 0.04em; }
@@ -977,13 +978,14 @@
       padding: 32px 20px 16px;
     }
     body:not(.export-mode) .chapter-watermark {
-      font-size: 92px;
-      top: 12px;
-      right: 16px;
+      font-size: 88px;
+      top: 4px;
+      right: 4px;
+      padding: 6px 20px 8px 10px;
     }
     body:not(.export-mode) .chapter-block.align-right .chapter-watermark {
       right: auto;
-      left: 16px;
+      left: 4px;
     }
     body:not(.export-mode) .chapter-title { font-size: 24px; }
     body:not(.export-mode) .chapter-lead { font-size: 13px; line-height: 1.72; }
@@ -1042,7 +1044,7 @@
 
 <main class="canvas" id="appCanvas"></main>
 
-<script src="content.js?v=20270101_06"></script>
+<script src="content.js?v=20270101_07"></script>
 <script>
   const DATA = window.ANNUAL_REVIEW_DATA;
   const params = new URLSearchParams(window.location.search);
@@ -1240,7 +1242,7 @@
       if (!part) continue;
       if (!current) {
         current = part;
-      } else if (visualLen(current + part) <= maxChars) {
+      } else if (!/[。；]$/.test(current) && visualLen(current + part) <= maxChars) {
         current += part;
       } else {
         lines.push(current);
@@ -1290,7 +1292,6 @@
             <span class="editorial-num-tag">STORY ${numStr}</span>
             <h3 class="editorial-title">${card.title}</h3>
           </div>
-          <div class="editorial-date">${card.date}</div>
           <svg class="editorial-zigzag" viewBox="0 0 240 10" fill="none">
             <path d="M 0 8 L 204 8 L 214 2 L 222 8 L 240 8" stroke="${zigColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
@@ -1395,11 +1396,6 @@
           <div class="group-photo-wrap">
             ${photoHTML}
           </div>
-          <footer class="footer-signoff">
-            <img class="footer-logo" src="assets/logo.png" alt="润芯微">
-            <div class="footer-company">${o.companyFullName}</div>
-            <div class="footer-slogan">${o.sloganFooter}</div>
-          </footer>
         </div>
       </section>
     `;
