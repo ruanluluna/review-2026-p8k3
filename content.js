@@ -143,7 +143,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "4 个车型",
           title: "东风柳汽多车型定点",
           body: "进入东风柳汽供应商体系，获星海、菱智等4个车型智能座舱定点，覆盖国内海外SUV及MPV产品，提供从同步开发到量产落地的全流程软硬件配套。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/三-1_东风柳汽定点/163_东风柳汽定点_01.jpg",
+          image: "assets/photos/custom_dongfeng_liuqiu.jpg",
           photoNote: "东风柳汽定点车型与智能座舱示意",
           photoSize: "900×500"
         },
@@ -152,7 +152,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "展锐 7870",
           title: "北汽集团座舱项目定点",
           body: "获北汽集团B****、N****（密）等车型智能座舱定点，提供基于紫光展锐7870平台的中控+仪表+内置T-box集成座舱控制器，支撑相关车型量产落地。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/三-2_北汽集团定点/163_北汽集团定点_01.jpg",
+          image: "assets/photos/custom_baic_group.jpg",
           photoNote: "北汽集团智能座舱定点产品示意图",
           photoSize: "900×500"
         },
