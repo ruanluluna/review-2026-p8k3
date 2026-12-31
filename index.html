@@ -381,7 +381,11 @@
   .chapter-block.theme-light .part-en { color: #5474A8; }
   .chapter-block.theme-light .chapter-title { color: #0B2559; }
   .chapter-block.theme-light .chapter-lead { color: #36507A; }
-  .chapter-block.theme-light .chapter-watermark { color: rgba(20, 82, 188, 0.075); }
+  .chapter-block.theme-light .chapter-watermark {
+    background: linear-gradient(180deg, rgba(20, 82, 188, 0.24) 0%, rgba(20, 82, 188, 0.06) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   .chapter-block.theme-light .swipe-hint-pill {
     background: rgba(255, 255, 255, 0.82);
     border: 1px solid rgba(30, 99, 214, 0.22);
@@ -454,8 +458,16 @@
   .chapter-block.theme-warm .chapter-title { color: #FFFFFF; text-shadow: 0 4px 18px rgba(8, 28, 70, 0.35); }
   .chapter-block.theme-scenic .chapter-lead,
   .chapter-block.theme-warm .chapter-lead { color: rgba(240, 247, 255, 0.92); }
-  .chapter-block.theme-scenic .chapter-watermark,
-  .chapter-block.theme-warm .chapter-watermark { color: rgba(255, 255, 255, 0.1); }
+  .chapter-block.theme-scenic .chapter-watermark {
+    background: linear-gradient(180deg, rgba(190, 232, 255, 0.30) 0%, rgba(255, 255, 255, 0.06) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .chapter-block.theme-warm .chapter-watermark {
+    background: linear-gradient(180deg, rgba(255, 228, 168, 0.30) 0%, rgba(255, 255, 255, 0.06) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
   .chapter-block.theme-scenic .swipe-hint-pill,
   .chapter-block.theme-warm .swipe-hint-pill {
     background: rgba(255, 255, 255, 0.16);
@@ -964,6 +976,15 @@
     body:not(.export-mode) .chapter-head {
       padding: 32px 20px 16px;
     }
+    body:not(.export-mode) .chapter-watermark {
+      font-size: 92px;
+      top: 12px;
+      right: 16px;
+    }
+    body:not(.export-mode) .chapter-block.align-right .chapter-watermark {
+      right: auto;
+      left: 16px;
+    }
     body:not(.export-mode) .chapter-title { font-size: 24px; }
     body:not(.export-mode) .chapter-lead { font-size: 13px; line-height: 1.72; }
     body:not(.export-mode) .swipe-hint-bar {
@@ -1361,6 +1382,11 @@
           <div class="group-photo-wrap">
             ${photoHTML}
           </div>
+          <footer class="footer-signoff">
+            <img class="footer-logo" src="assets/logo.png" alt="润芯微">
+            <div class="footer-company">${o.companyFullName}</div>
+            <div class="footer-slogan">${o.sloganFooter}</div>
+          </footer>
         </div>
       </section>
     `;
