@@ -210,97 +210,118 @@
     margin-top: 10px;
   }
 
-  /* 参考海天案例：交错对话气泡视觉节奏 */
+  /* 精致对话气泡 + 独立宽字距高光金句（彻底消灭孤字换行） */
   .dialogue-bubbles {
     display: flex;
     flex-direction: column;
-    gap: 11px;
-    margin-bottom: 28px;
+    gap: 12px;
+    margin-bottom: 24px;
   }
-  .bubble-row {
-    display: flex;
-  }
+  .bubble-row { display: flex; }
   .bubble-row.right { justify-content: flex-end; }
   .bubble-chip {
-    max-width: 94%;
-    padding: 11px 20px;
-    border-radius: 14px;
-    font-size: 13.2px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 12.6px;
     font-weight: 500;
     letter-spacing: 0.04em;
-    line-height: 1.65;
-    box-shadow: 0 10px 24px rgba(8, 30, 74, 0.25);
+    line-height: 1.4;
+    white-space: nowrap;
+    box-shadow: 0 10px 26px rgba(6, 24, 62, 0.28);
   }
   .bubble-chip.glass {
-    background: rgba(255, 255, 255, 0.16);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.34);
     color: #FFFFFF;
-    border-bottom-left-radius: 4px;
   }
   .bubble-chip.solid {
-    width: 92%;
-    background: #FFFFFF;
-    color: var(--brand-blue);
+    background: rgba(255, 255, 255, 0.96);
+    color: #0D3B8E;
     font-weight: 700;
-    border-bottom-right-radius: 4px;
+  }
+  .prologue-mission {
+    text-align: center;
+    margin: 26px 0 10px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    background: linear-gradient(90deg, #FFFFFF 0%, #FFE4A8 50%, #FFFFFF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 16px rgba(245, 199, 122, 0.35));
   }
 
-  /* 地平线同款：无边框巨型发光斜体数字 + 右侧叠排单位说明 + 底部 V 形科技折线 */
+  /* 地平线发布会级：1+2 超级大数字矩阵 + 底部 V 形科技折线 */
   .kpi-showcase {
-    margin: 34px 0 24px;
-    padding: 8px 0 24px;
+    margin: 24px 0 18px;
+    padding: 12px 6px 20px;
   }
-  .kpi-strip {
+  .kpi-hero-row {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 8px;
-    padding: 0 2px;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 26px;
   }
-  .kpi-item {
+  .kpi-hero-num-wrap {
     display: flex;
-    align-items: flex-end;
-    gap: 2px;
+    align-items: baseline;
+    justify-content: center;
+    gap: 4px;
   }
   .kpi-num {
     display: inline-block;
-    font-size: 40px;
-    font-weight: 800;
+    font-weight: 900;
     font-style: italic;
-    line-height: 1.08;
-    padding: 4px 8px 4px 2px;
+    line-height: 1.02;
+    padding: 4px 12px 4px 4px;
     letter-spacing: -0.03em;
-    background: linear-gradient(180deg, #FFFFFF 12%, #9EE4FF 58%, #4BA6FF 100%);
+    background: linear-gradient(180deg, #FFFFFF 15%, #9EE6FF 62%, #47A5FF 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 6px 18px rgba(45, 165, 255, 0.45));
+    filter: drop-shadow(0 8px 24px rgba(56, 174, 255, 0.48));
   }
-  .kpi-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    padding-bottom: 6px;
-    gap: 3px;
-  }
+  .kpi-num.hero-size { font-size: 68px; }
+  .kpi-num.sub-size { font-size: 52px; }
   .kpi-unit {
-    font-size: 13px;
+    font-size: 18px;
     font-weight: 700;
-    color: #9EE4FF;
-    line-height: 1;
-    letter-spacing: 0.02em;
+    color: #9EE6FF;
+    letter-spacing: 0.04em;
+    margin-left: -4px;
   }
+  .kpi-unit.sub-unit { font-size: 15px; }
   .kpi-label {
-    font-size: 11px;
+    margin-top: 4px;
+    font-size: 12.5px;
     font-weight: 400;
     color: rgba(240, 248, 255, 0.92);
-    line-height: 1.1;
-    white-space: nowrap;
+    letter-spacing: 0.08em;
+  }
+  .kpi-sub-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    position: relative;
+  }
+  .kpi-sub-row::before {
+    content: "";
+    position: absolute;
+    top: 14%; bottom: 14%; left: 50%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(160, 220, 255, 0.35), transparent);
+  }
+  .kpi-sub-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
   .kpi-v-divider {
     width: 100%;
-    height: 14px;
-    margin-top: 22px;
+    height: 16px;
+    margin-top: 28px;
     display: block;
   }
 
@@ -829,6 +850,163 @@
   .footer-logo { width: 84px; filter: brightness(0) invert(1); opacity: 0.94; margin-bottom: 4px; }
   .footer-company { font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.92); }
   .footer-slogan { font-size: 11.5px; font-weight: 400; letter-spacing: 0.24em; color: #FFE1A6; }
+
+  /* =========================================================
+     MOBILE RESPONSIVE (<= 560px, preserves 540px export-mode)
+     ========================================================= */
+  @media (max-width: 560px) {
+    html, body:not(.export-mode) {
+      width: 100%;
+      overflow-x: hidden;
+    }
+    body:not(.export-mode) {
+      padding-bottom: 0;
+    }
+    body:not(.export-mode) .preview-toolbar {
+      position: sticky;
+      top: 8px;
+      margin: 10px auto 12px;
+      padding: 8px 10px;
+      width: calc(100% - 20px);
+      max-width: 520px;
+      border-radius: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    body:not(.export-mode) .toolbar-label {
+      width: 100%;
+      text-align: center;
+      font-size: 11px;
+      margin-right: 0;
+    }
+    body:not(.export-mode) .hero-btn {
+      padding: 4px 10px;
+      font-size: 11.5px;
+    }
+    body:not(.export-mode) .canvas {
+      width: 100%;
+      max-width: 540px;
+      box-shadow: none;
+    }
+    body:not(.export-mode) .hero-section {
+      width: 100%;
+      height: 100svh;
+      min-height: 620px;
+      max-height: 820px;
+    }
+    body:not(.export-mode) .hero-layout-a .main-title {
+      font-size: clamp(32px, 9.5vw, 44px);
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+    }
+    body:not(.export-mode) .hero-layout-b .year-row {
+      font-size: clamp(104px, 28vw, 140px);
+    }
+    body:not(.export-mode) .hero-layout-b .mid-ribbon {
+      padding: 7px 18px;
+    }
+    body:not(.export-mode) .hero-layout-b .mid-ribbon-text {
+      font-size: 14px;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+    }
+    body:not(.export-mode) .hero-layout-c .main-title {
+      font-size: clamp(34px, 10vw, 48px);
+      letter-spacing: 0.18em;
+      text-indent: 0.18em;
+    }
+    body:not(.export-mode) .hero-layout-c .sub-title,
+    body:not(.export-mode) .hero-layout-a .sub-title {
+      font-size: 15px;
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+    }
+    body:not(.export-mode) .hero-bottom-quote {
+      bottom: 80px;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-indent: 0.14em;
+    }
+    body:not(.export-mode) .prologue-section {
+      padding: 40px 18px 64px;
+    }
+    body:not(.export-mode) .prologue-lead {
+      font-size: 13.5px;
+      line-height: 1.95;
+    }
+    body:not(.export-mode) .bubble-chip {
+      white-space: normal;
+      max-width: 100%;
+      border-radius: 16px;
+      padding: 8px 14px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    body:not(.export-mode) .prologue-mission {
+      font-size: 18px;
+      letter-spacing: 0.26em;
+      text-indent: 0.26em;
+    }
+    body:not(.export-mode) .kpi-num.hero-size { font-size: 52px; }
+    body:not(.export-mode) .kpi-num.sub-size { font-size: 36px; }
+    body:not(.export-mode) .kpi-unit { font-size: 15px; }
+    body:not(.export-mode) .kpi-unit.sub-unit { font-size: 13px; }
+    body:not(.export-mode) .kpi-label { font-size: 11.5px; letter-spacing: 0.04em; }
+    body:not(.export-mode) .kpi-sub-row { gap: 8px; }
+
+    body:not(.export-mode) .chapter-block {
+      padding-bottom: 84px;
+    }
+    body:not(.export-mode) .chapter-head {
+      padding: 32px 20px 16px;
+    }
+    body:not(.export-mode) .chapter-title { font-size: 24px; }
+    body:not(.export-mode) .chapter-lead { font-size: 13px; line-height: 1.72; }
+    body:not(.export-mode) .swipe-hint-bar {
+      padding: 0 20px 12px;
+      gap: 8px;
+    }
+    body:not(.export-mode) .swipe-hint-pill {
+      font-size: 11px;
+      padding: 4px 10px;
+      letter-spacing: 0.03em;
+    }
+    body:not(.export-mode) .cards-track {
+      padding: 4px 16px 18px;
+      gap: 12px;
+    }
+    body:not(.export-mode) .story-card {
+      flex: 0 0 calc(100vw - 32px);
+      max-width: 468px;
+      padding: 14px 10px 12px;
+    }
+    body:not(.export-mode) .editorial-top-meta {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    body:not(.export-mode) .editorial-title { font-size: 17px; }
+    body:not(.export-mode) .editorial-zigzag { width: 180px; }
+    body:not(.export-mode) .editorial-quote-box {
+      padding: 6px 18px 10px 24px;
+      margin-bottom: 14px;
+    }
+    body:not(.export-mode) .quote-mark { font-size: 32px; }
+    body:not(.export-mode) .editorial-text { font-size: 13px; line-height: 1.8; }
+    body:not(.export-mode) .polaroid-wrap { padding: 4px 2px; }
+    body:not(.export-mode) .card-footer-meta {
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+    }
+
+    body:not(.export-mode) .outro-inner { padding: 0 22px 40px; }
+    body:not(.export-mode) .outro-title { font-size: 24px; }
+    body:not(.export-mode) .outro-stanza span { font-size: 13px; line-height: 1.85; }
+    body:not(.export-mode) .group-photo-wrap { height: 280px; margin-top: -42px; }
+  }
 </style>
 </head>
 <body>
@@ -933,52 +1111,53 @@
           <div class="prologue-eyebrow">${p.eyebrow}</div>
           <div class="prologue-lead">${themeHTML}</div>
 
-          <!-- 借鉴海天参考图：交错对话气泡，强化叙事节奏 -->
+          <!-- 精致单行交错气泡 + 居中高光金句 -->
           <div class="dialogue-bubbles">
             <div class="bubble-row">
               <div class="bubble-chip glass">以“芯片 + 操作系统 + AI”国产智能基座为锚</div>
             </div>
             <div class="bubble-row right">
-              <div class="bubble-chip solid">${highlightHTML}</div>
+              <div class="bubble-chip solid">从国产智能基座构建者，升级为多端智能全场景赋能者</div>
             </div>
           </div>
+          <div class="prologue-mission">让智能成为可能</div>
 
-          <!-- 借鉴地平线参考图：无边框巨型发光斜体数字 + 底部 V 形科技折线 -->
+          <!-- 地平线发布会级：1+2 超级大数字矩阵 + 底部 V 形科技折线 -->
           <div class="kpi-showcase">
-            <div class="kpi-strip">
-              <div class="kpi-item">
-                <span class="kpi-num">100</span>
-                <div class="kpi-meta">
-                  <span class="kpi-unit">万+</span>
-                  <span class="kpi-label">座舱累计上车</span>
-                </div>
+            <div class="kpi-hero-row">
+              <div class="kpi-hero-num-wrap">
+                <span class="kpi-num hero-size">100</span>
+                <span class="kpi-unit">万台+</span>
               </div>
-              <div class="kpi-item">
-                <span class="kpi-num">90</span>
-                <div class="kpi-meta">
-                  <span class="kpi-unit">%+</span>
-                  <span class="kpi-label">方案国产化率</span>
+              <div class="kpi-label">国产芯片智能座舱累计量产上车</div>
+            </div>
+            <div class="kpi-sub-row">
+              <div class="kpi-sub-col">
+                <div class="kpi-hero-num-wrap">
+                  <span class="kpi-num sub-size">90</span>
+                  <span class="kpi-unit sub-unit">%+</span>
                 </div>
+                <div class="kpi-label">主力方案软硬件国产化率</div>
               </div>
-              <div class="kpi-item">
-                <span class="kpi-num">5000</span>
-                <div class="kpi-meta">
-                  <span class="kpi-unit">+款</span>
-                  <span class="kpi-label">设备接入认证</span>
+              <div class="kpi-sub-col">
+                <div class="kpi-hero-num-wrap">
+                  <span class="kpi-num sub-size">5000</span>
+                  <span class="kpi-unit sub-unit">+款</span>
                 </div>
+                <div class="kpi-label">智能设备累计接入认证</div>
               </div>
             </div>
-            <svg class="kpi-v-divider" viewBox="0 0 488 14" fill="none">
+            <svg class="kpi-v-divider" viewBox="0 0 488 16" fill="none">
               <defs>
                 <linearGradient id="vLineGrad" x1="0" y1="0" x2="488" y2="0" gradientUnits="userSpaceOnUse">
                   <stop offset="0%" stop-color="#8CD8FF" stop-opacity="0"/>
-                  <stop offset="20%" stop-color="#8CD8FF" stop-opacity="0.7"/>
-                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
-                  <stop offset="80%" stop-color="#8CD8FF" stop-opacity="0.7"/>
+                  <stop offset="18%" stop-color="#8CD8FF" stop-opacity="0.72"/>
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="82%" stop-color="#8CD8FF" stop-opacity="0.72"/>
                   <stop offset="100%" stop-color="#8CD8FF" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <path d="M 0 3 L 234 3 L 244 12 L 254 3 L 488 3" stroke="url(#vLineGrad)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 0 3 L 233 3 L 244 13 L 255 3 L 488 3" stroke="url(#vLineGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
         </div>
@@ -1054,15 +1233,13 @@
   }
 
   function renderChapterHeadHTML(sec, secIdx) {
-    const wmNum = String(secIdx + 1).padStart(2, "0");
     return `
       <div class="chapter-head" id="slice-${sec.id}-head">
-        <div class="chapter-watermark">${wmNum}</div>
         <div class="part-meta">
           <span class="part-no"><span class="station-dot"></span>${sec.partNo}</span>
           <span class="part-en">${sec.enTitle}</span>
         </div>
-        <h2 class="chapter-title">${sec.cnIndex}、${sec.title}</h2>
+        <h2 class="chapter-title">${sec.title}</h2>
         <p class="chapter-lead">${sec.lead}</p>
       </div>
       <div class="swipe-hint-bar">
@@ -1133,7 +1310,10 @@
 
   function scrollTrack(secId, dir) {
     const el = document.getElementById("track-" + secId);
-    if (el) el.scrollBy({ left: dir * 474, behavior: "smooth" });
+    if (!el) return;
+    const card = el.querySelector(".story-card");
+    const step = card ? (card.offsetWidth + 12) : 474;
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
   }
 
   function switchHero(mode) {
