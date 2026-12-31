@@ -1017,7 +1017,7 @@
       margin-bottom: 14px;
     }
     body:not(.export-mode) .quote-mark { font-size: 32px; }
-    body:not(.export-mode) .editorial-text { font-size: 13px; line-height: 1.8; }
+    body:not(.export-mode) .editorial-text { font-size: 12.5px; line-height: 1.82; letter-spacing: 0.02em; }
     body:not(.export-mode) .polaroid-wrap { padding: 4px 2px; }
     body:not(.export-mode) .card-footer-meta {
       font-size: 10.5px;
@@ -1042,7 +1042,7 @@
 
 <main class="canvas" id="appCanvas"></main>
 
-<script src="content.js?v=20270101_05"></script>
+<script src="content.js?v=20270101_06"></script>
 <script>
   const DATA = window.ANNUAL_REVIEW_DATA;
   const params = new URLSearchParams(window.location.search);
@@ -1213,7 +1213,16 @@
     return out.length ? out : [text];
   }
 
+  function stripEndPunctuation(line) {
+    return line.replace(/(?:——|[，。；：、])+$/g, "").trim();
+  }
+
   function formatPunctuationLines(text, maxChars) {
+    // 若文案已包含手工精调的语义换行 \n，则直接按语义行渲染并去除每行末尾标点
+    if (text.includes("\n")) {
+      const manualLines = text.split("\n").map(l => stripEndPunctuation(l.trim())).filter(Boolean);
+      return manualLines.map(l => `<span class="clause-line">${l}</span>`).join("");
+    }
     // 一级按 ，。；： 和双破折号 —— 切分（不劈断单破折号 2026—2028）
     const primary = splitByPunctuation(text, /(?:——|[，。；：])/g);
     // 二级：若单个短句仍超过 maxChars 且含顿号 、，则在顿号处细分
@@ -1239,7 +1248,11 @@
       }
     }
     if (current) lines.push(current);
-    return lines.map(l => `<span class="clause-line">${l}</span>`).join("");
+    return lines
+      .map(l => stripEndPunctuation(l))
+      .filter(Boolean)
+      .map(l => `<span class="clause-line">${l}</span>`)
+      .join("");
   }
 
   function renderStoryCardHTML(sec, card, idx, total) {

@@ -57,7 +57,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "1-1",
           date: "1+4+N",
           title: "“1+4+N”战略发布",
-          body: "4月25日北京车展正式发布「1+4+N」：知芯计算平台+知微AI OS+知润端侧模型构成国产智能基座，赋能车端、移动端、AI硬件与具身智能四大赛道。",
+          body: "4月25日北京车展正式发布「1+4+N」\n知芯计算平台+知微AI OS+知润端侧模型\n构成国产智能基座\n赋能车端、移动端、AI硬件与具身智能四大赛道",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/一-2_北京车展战略发布会/163_北京车展发布会_01.jpg",
           photoNote: "北京车展战略与产品发布会主视觉",
           photoSize: "900×500"
@@ -104,7 +104,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "2-2",
           date: "数据不出车",
           title: "智能体 OS 与知润模型",
-          body: "Agent OS以主智能体为中枢统一调度全车资源，知润端侧多模态模型专注本地实时理解，低时延、低功耗、数据不出车，推动从功能堆砌走向智能体重构。",
+          body: "Agent OS以主智能体为中枢\n统一调度全车资源\n知润端侧多模态模型专注本地实时理解\n低时延、低功耗、数据不出车\n推动从功能堆砌走向智能体重构",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/二-2_知微AIOS与知润模型/车展知微知润_07.jpg",
           photoNote: "知微 AI OS 与知润端侧模型发布海报",
           photoSize: "900×500"
@@ -122,7 +122,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "2-4",
           date: "360°调节",
           title: "车载 AI 硬件场景落地",
-          body: "与东风岚图联合打造的玲珑智慧屏随新款岚图梦想家鲲鹏版上市，OLED大屏支持360°视角调节与数十个灵动表情，联动座椅、空调、香氛与智驾，支持SOTA升级。",
+          body: "与东风岚图联合打造的玲珑智慧屏\n随新款岚图梦想家鲲鹏版上市\nOLED大屏支持360°视角调节与数十个灵动表情\n联动座椅、空调、香氛与智驾，支持SOTA升级",
           image: "assets/photos/custom_car_ai_hardware.jpg",
           photoNote: "岚图梦想家玲珑智慧屏实拍图",
           photoSize: "900×500"
@@ -151,7 +151,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "3-2",
           date: "展锐 7870",
           title: "北汽集团座舱项目定点",
-          body: "获北汽集团B****、N****（密）等车型智能座舱定点，提供基于紫光展锐7870平台的中控+仪表+内置T-box集成座舱控制器，支撑相关车型量产落地。",
+          body: "获北汽集团B****、N****（密）等车型\n智能座舱定点\n提供基于紫光展锐7870平台的\n中控+仪表+内置T-box集成座舱控制器\n支撑相关车型量产落地",
           image: "assets/photos/custom_baic_group.jpg",
           photoNote: "北汽集团智能座舱定点产品示意图",
           photoSize: "900×500"
@@ -198,7 +198,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "4-2",
           date: "5000+款设备接入",
           title: "小米产教融合大会获誉",
-          body: "4月小米产教融合大会，润芯微参与openvela战略签约并获评优秀合作企业；公司累计完成5000+款智能设备接入认证。",
+          body: "4月小米产教融合大会\n润芯微参与openvela战略签约\n并获评优秀合作企业\n公司累计完成5000+款智能设备接入认证",
           image: "assets/photos/custom_xiaomi_award.jpg",
           photoNote: "小米产教融合大会签约与颁奖现场",
           photoSize: "900×500"
@@ -216,7 +216,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "4-4",
           date: "助力首届大赛顺利举行",
           title: "开发者大赛与生态论坛",
-          body: "助力首届openvela AI硬件开发者大赛吸引700余支队伍、1200余名开发者，润芯微以四场系列直播护航，并凭借智慧家庭作品获「创新黑马奖」与「生态潜力奖」。",
+          body: "助力首届openvela AI硬件开发者大赛\n吸引700余支队伍、1200余名开发者\n润芯微以四场系列直播护航\n并凭借智慧家庭作品\n获「创新黑马奖」与「生态潜力奖」",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/四-4_openvela开发者大赛/163_openvela生态论坛获奖_02.jpg",
           photoNote: "openvela 开发者大赛直播与颁奖现场",
           photoSize: "900×500"
@@ -246,7 +246,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "5-2",
           date: "CMMI 5 级",
           title: "CMMI 5 与生成式 AI 登记",
-          body: "通过CMMI 5级认证，全球仅约10%的CMMI认证企业达到5级；「知润端侧模型服务」完成江苏省生成式人工智能服务登记，有效期至2029年8月。",
+          body: "通过CMMI 5级认证\n全球仅约10%的CMMI认证企业达到5级\n「知润端侧模型服务」\n完成江苏省生成式人工智能服务登记\n有效期至2029年8月",
           image: "assets/photos/custom_cmmi5_cert.jpg",
           photoNote: "CMMI 5 级证书与生成式 AI 登记公告",
           photoSize: "900×500"
@@ -255,7 +255,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "5-3",
           date: "五项认证",
           title: "ISO 五项体系再认证",
-          body: "通过ISO 9001、14001、45001三体系及ISO/IEC 20000-1、27001双信息体系共五项再认证，有效期延续至2028年，嵌入式软件开发过程管理持续获国际标准验证。",
+          body: "通过ISO 9001、14001、45001三体系\n及ISO/IEC 20000-1、27001双信息体系\n共五项再认证，有效期延续至2028年\n嵌入式软件开发过程管理持续获国际标准验证",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/五-3_ISO五项体系再认证/163_ISO五项体系_01.jpg",
           photoFit: "contain",
           photoNote: "ISO 五项体系认证证书组合",
@@ -294,7 +294,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "6-2",
           date: "零故障",
           title: "护航 APEC 贸易部长会议",
-          body: "5月APEC贸易部长会议在苏州举行，润芯微作为官方供应商提供全栈国产化自研移动会议系统，含全景驾驶舱、会务组织等四大模块，全程零异常、零故障运行。",
+          body: "5月APEC贸易部长会议在苏州举行\n润芯微作为官方供应商\n提供全栈国产化自研移动会议系统\n含全景驾驶舱、会务组织等四大模块\n全程零异常、零故障运行",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/六-2_APEC贸易部长会议技术保障/163_APEC技术保障_01.jpg",
           photoNote: "APEC 贸易部长会议技术保障现场",
           photoSize: "900×500"
@@ -303,7 +303,7 @@ window.ANNUAL_REVIEW_DATA = {
           code: "6-3",
           date: "唯一受邀科技企业",
           title: "端侧 AI 对话“未来江南”",
-          body: "12月，AI苏州年度大会分享端云一体实践与断网可运行的AI Box；首届环秀湖双年展上，润芯微作为唯一受邀科技企业展示AI座舱与端侧AI产品。",
+          body: "12月，AI苏州年度大会\n分享端云一体实践与断网可运行的AI Box\n首届环秀湖双年展上\n润芯微作为唯一受邀科技企业\n展示AI座舱与端侧AI产品",
           image: "assets/photos/润芯微科技2026年度回顾_配图合集/六-3_环秀湖双年展与AIBox/163_AI苏州AIBox_01.jpg",
           photoNote: "环秀湖双年展润芯微展区与 AI Box",
           photoSize: "900×500"
