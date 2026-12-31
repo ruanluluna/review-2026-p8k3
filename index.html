@@ -512,7 +512,8 @@
   .part-no { font-size: 21px; font-weight: 700; font-style: italic; letter-spacing: 0.04em; }
   .part-en { font-size: 10.5px; font-weight: 500; letter-spacing: 0.24em; }
   .chapter-title { font-size: 29px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.25; margin-bottom: 11px; }
-  .chapter-lead { font-size: 13.8px; font-weight: 400; line-height: 1.78; position: relative; z-index: 2; }
+  .chapter-lead { font-size: 13.5px; font-weight: 400; line-height: 1.88; position: relative; z-index: 2; }
+  .clause-line { display: block; }
 
   .swipe-hint-bar {
     display: flex; align-items: center; justify-content: space-between;
@@ -1117,7 +1118,7 @@
               <div class="bubble-chip glass">以“芯片 + 操作系统 + AI”国产智能基座为锚</div>
             </div>
             <div class="bubble-row right">
-              <div class="bubble-chip solid">从国产智能基座构建者，升级为多端智能全场景赋能者</div>
+              <div class="bubble-chip solid">${!exportMode && window.innerWidth <= 560 ? formatPunctuationLines("从国产智能基座构建者，升级为多端智能全场景赋能者", 16) : "从国产智能基座构建者，升级为多端智能全场景赋能者"}</div>
             </div>
           </div>
           <div class="prologue-mission">让智能成为可能</div>
@@ -1165,6 +1166,61 @@
     `;
   }
 
+  /* 智能中文标点断行引擎：永远在标点符号处换行，绝不劈断年份区间(2026—2028)或短句 */
+  function visualLen(str) {
+    let len = 0;
+    for (const ch of str) {
+      len += /[\x00-\xff]/.test(ch) ? 0.56 : 1;
+    }
+    return len;
+  }
+
+  function splitByPunctuation(text, pattern) {
+    const out = [];
+    let last = 0;
+    let m;
+    while ((m = pattern.exec(text)) !== null) {
+      const end = m.index + m[0].length;
+      const chunk = text.slice(last, end).trim();
+      if (chunk) out.push(chunk);
+      last = end;
+    }
+    if (last < text.length) {
+      const tail = text.slice(last).trim();
+      if (tail) out.push(tail);
+    }
+    return out.length ? out : [text];
+  }
+
+  function formatPunctuationLines(text, maxChars) {
+    // 一级按 ，。；： 和双破折号 —— 切分（不劈断单破折号 2026—2028）
+    const primary = splitByPunctuation(text, /(?:——|[，。；：])/g);
+    // 二级：若单个短句仍超过 maxChars 且含顿号 、，则在顿号处细分
+    const clauses = [];
+    for (const c of primary) {
+      if (visualLen(c) > maxChars && c.includes("、")) {
+        clauses.push(...splitByPunctuation(c, /、/g));
+      } else {
+        clauses.push(c);
+      }
+    }
+    const lines = [];
+    let current = "";
+    for (const part of clauses) {
+      if (!part) continue;
+      if (!current) {
+        current = part;
+      } else if (visualLen(current + part) <= maxChars) {
+        current += part;
+      } else {
+        lines.push(current);
+        current = part;
+      }
+    }
+    if (current) lines.push(current);
+    return lines.map(l => `<span class="clause-line">${l}</span>`).join("");
+  }
+
   function renderStoryCardHTML(sec, card, idx, total) {
     const numStr = String(idx + 1).padStart(2, "0");
     const totalStr = String(total).padStart(2, "0");
@@ -1206,10 +1262,10 @@
           </svg>
         </header>
 
-        <!-- 大双引号通透正文区（按句号自动拆段，拒绝密密麻麻一整块） -->
+        <!-- 大双引号通透正文区（智能按标点断行，绝不从句子中间劈断） -->
         <div class="editorial-quote-box">
           <span class="quote-mark open">“</span>
-          ${card.body.split("。").filter(Boolean).map(s => `<p class="editorial-text">${s}。</p>`).join("")}
+          <div class="editorial-text">${formatPunctuationLines(card.body, (!exportMode && window.innerWidth <= 560) ? 19 : 22)}</div>
           <span class="quote-mark close">”</span>
         </div>
 
@@ -1233,14 +1289,16 @@
   }
 
   function renderChapterHeadHTML(sec, secIdx) {
+    const wmNum = String(secIdx + 1).padStart(2, "0");
     return `
       <div class="chapter-head" id="slice-${sec.id}-head">
+        <div class="chapter-watermark">${wmNum}</div>
         <div class="part-meta">
-          <span class="part-no"><span class="station-dot"></span>${sec.partNo}</span>
+          <span class="station-dot" style="color:inherit;"></span>
           <span class="part-en">${sec.enTitle}</span>
         </div>
         <h2 class="chapter-title">${sec.title}</h2>
-        <p class="chapter-lead">${sec.lead}</p>
+        <div class="chapter-lead">${formatPunctuationLines(sec.lead, (!exportMode && window.innerWidth <= 560) ? 20 : 24)}</div>
       </div>
       <div class="swipe-hint-bar">
         <span class="swipe-hint-pill">← 左右滑动查看本篇里程碑（共 ${sec.cards.length} 项） →</span>
