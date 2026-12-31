@@ -562,7 +562,7 @@
     position: relative;
     flex: 0 0 468px;
     scroll-snap-align: center;
-    padding: 18px 20px 14px;
+    padding: 26px 20px 14px;
     display: flex;
     flex-direction: column;
     overflow: visible;
@@ -1005,7 +1005,7 @@
     body:not(.export-mode) .story-card {
       flex: 0 0 calc(100vw - 32px);
       max-width: 468px;
-      padding: 14px 10px 12px;
+      padding: 22px 10px 12px;
     }
     body:not(.export-mode) .editorial-top-meta {
       flex-wrap: wrap;
@@ -1044,7 +1044,7 @@
 
 <main class="canvas" id="appCanvas"></main>
 
-<script src="content.js?v=20270101_07"></script>
+<script src="content.js?v=20270101_08"></script>
 <script>
   const DATA = window.ANNUAL_REVIEW_DATA;
   const params = new URLSearchParams(window.location.search);
@@ -1279,11 +1279,11 @@
 
     return `
       <article class="story-card ${tiltClass} accent-${sec.accent}">
-        <!-- 贯穿图文区的弧形虚线动线（起点落在左上角留白处，绝不遮挡右上标题文字） -->
+        <!-- 贯穿图文区的弧形虚线动线（圆点微调至标题上方空白处，保留优雅弧线且不压字） -->
         <svg class="card-dashed-path" viewBox="0 0 468 560" preserveAspectRatio="none" fill="none">
-          <path d="M 24 16 C 6 125, 10 265, 34 375 C 52 452, 112 492, 174 522"
+          <path d="M 420 6 C 120 42, -10 180, 32 330 C 55 410, 120 460, 180 510"
                 stroke-width="1.35" stroke-dasharray="4 5" stroke-linecap="round"/>
-          <circle cx="24" cy="16" r="3.5"/>
+          <circle cx="420" cy="6" r="3.5"/>
         </svg>
 
         <!-- 顶部杂志感标题 + 折线 -->

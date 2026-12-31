@@ -58,7 +58,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "1+4+N",
           title: "“1+4+N”战略发布",
           body: "4月25日北京车展正式发布「1+4+N」\n知芯计算平台+知微AI OS+知润端侧模型\n构成国产智能基座\n赋能车端、移动端、AI硬件与具身智能四大赛道",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/一-2_北京车展战略发布会/163_北京车展发布会_01.jpg",
+          image: "assets/cards/card_1_1.jpg?v=8",
           photoNote: "北京车展战略与产品发布会主视觉",
           photoSize: "900×500"
         },
@@ -67,7 +67,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "长三角落子",
           title: "盐城晶芯智微揭牌",
           body: "3月12日，全资子公司盐城晶芯智微在盐南高新区揭牌，聚焦智能技术本地化研发、转化与落地，成为润芯微深化长三角布局的关键落子。",
-          image: "assets/photos/custom_yancheng_opening.jpg",
+          image: "assets/cards/card_1_2.jpg?v=8",
           photoNote: "盐城晶芯智微揭牌仪式现场",
           photoSize: "900×500"
         },
@@ -76,7 +76,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "具身智能",
           title: "杭州润芯微开业",
           body: "5月29日，全资子公司杭州润芯微在拱墅区开业，作为「1+4+N」中聚焦具身智能的核心载体，联动长三角资源推进AI技术转化与场景落地。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/一-4_杭州形弈科技开业/163_杭州形弈开业_01.jpg",
+          image: "assets/cards/card_1_3.jpg?v=8",
           photoNote: "杭州润芯微开业揭牌现场",
           photoSize: "900×500"
         }
@@ -96,7 +96,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "100K+80T",
           title: "车展产品矩阵集中亮相",
           body: "悦行200量产底座算力60K~90K、国产化率90%；畅行100舱驾一体平台算力100K+80T，支持高速NOA与自动泊车；知微AI OS Lite等同步亮相。",
-          image: "assets/photos/custom_autoshow_matrix.jpg",
+          image: "assets/cards/card_2_1.jpg?v=8",
           photoNote: "悦行 200、畅行 100 与 Rbox-S100 产品展台",
           photoSize: "900×500"
         },
@@ -105,7 +105,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "数据不出车",
           title: "智能体 OS 与知润模型",
           body: "Agent OS以主智能体为中枢\n统一调度全车资源\n知润端侧多模态模型专注本地实时理解\n低时延、低功耗、数据不出车\n推动从功能堆砌走向智能体重构",
-          image: "assets/photos/custom_agent_os.jpg",
+          image: "assets/cards/card_2_2.jpg?v=8",
           photoNote: "知微 AI OS 与知润端侧模型发布海报",
           photoSize: "900×500"
         },
@@ -114,7 +114,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "国产化率超 90%",
           title: "悦行 200-Pro 座舱获誉",
           body: "基于紫光展锐UIS 7870国产车规级芯片，为展锐7870平台首发量产方案，软硬件国产化率超90%；同一系统镜像适配分离屏、一体屏，覆盖四类车型平台。",
-          image: "assets/photos/custom_yuexing200pro.jpg",
+          image: "assets/cards/card_2_3.jpg?v=8",
           photoNote: "悦行 200-Pro AI 智能座舱产品图",
           photoSize: "900×500"
         },
@@ -123,7 +123,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "360°调节",
           title: "车载 AI 硬件场景落地",
           body: "与东风岚图联合打造的玲珑智慧屏\n随新款岚图梦想家鲲鹏版上市\nOLED大屏支持360°视角调节与数十个灵动表情\n联动座椅、空调、香氛与智驾，支持SOTA升级",
-          image: "assets/photos/custom_car_ai_hardware.jpg",
+          image: "assets/cards/card_2_4.jpg?v=8",
           photoNote: "岚图梦想家玲珑智慧屏实拍图",
           photoSize: "900×500"
         }
@@ -143,7 +143,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "4 个车型",
           title: "东风柳汽多车型定点",
           body: "进入东风柳汽供应商体系，获星海、菱智等4个车型智能座舱定点，覆盖国内海外SUV及MPV产品，提供从同步开发到量产落地的全流程软硬件配套。",
-          image: "assets/photos/custom_dongfeng_liuqiu.jpg",
+          image: "assets/cards/card_3_1.jpg?v=8",
           photoNote: "东风柳汽定点车型与智能座舱示意",
           photoSize: "900×500"
         },
@@ -152,7 +152,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "展锐 7870",
           title: "北汽集团座舱项目定点",
           body: "获北汽集团B****、N****（密）等车型\n智能座舱定点\n提供基于紫光展锐7870平台的\n中控+仪表+内置T-box集成座舱控制器\n支撑相关车型量产落地",
-          image: "assets/photos/custom_baic_group.jpg",
+          image: "assets/cards/card_3_2.jpg?v=8",
           photoNote: "北汽集团智能座舱定点产品示意图",
           photoSize: "900×500"
         },
@@ -161,7 +161,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "超 93% 手机",
           title: "商用车国产座舱量产",
           body: "4月2日三方签约，联合开发的国产座舱在大通多平台车型量产落地；A7870首次规模化应用于商用车，手车互联覆盖全球超93%智能手机。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/三-3_展锐润芯微大通三方签约/163_展锐大通三方签约_02.jpg",
+          image: "assets/cards/card_3_3.jpg?v=8",
           photoNote: "紫光展锐、润芯微、大通汽车三方签约现场",
           photoSize: "900×500"
         },
@@ -170,7 +170,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "年产 100 万套",
           title: "西南智造基地投产",
           body: "润芯微重庆工厂投产，总面积近3万平方米、总投资2亿元，规划2026—2028年年产约100万套；12月首件PCBA下线，自有SMT产线全流程贯通。",
-          image: "assets/photos/custom_chongqing_factory.jpg",
+          image: "assets/cards/card_3_4.jpg?v=8",
           photoNote: "润芯微智能工厂产线与首件 PCBA 下线",
           photoSize: "900×500"
         }
@@ -190,7 +190,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "14 天认证",
           title: "全球首款认证开发板",
           body: "Gemini-S1仅14天完成官方认证，成为全球首款通过openvela认证的开发板，入选官方实战教材，并已上架润芯微京东、淘宝官方商城。",
-          image: "assets/photos/custom_gemini_s1.jpg",
+          image: "assets/cards/card_4_1.jpg?v=8",
           photoNote: "Gemini-S1 openvela 认证开发板产品图",
           photoSize: "900×500"
         },
@@ -199,7 +199,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "5000+款设备接入",
           title: "小米产教融合大会获誉",
           body: "4月小米产教融合大会\n润芯微参与openvela战略签约\n并获评优秀合作企业\n公司累计完成5000+款智能设备接入认证",
-          image: "assets/photos/custom_xiaomi_award.jpg",
+          image: "assets/cards/card_4_2.jpg?v=8",
           photoNote: "小米产教融合大会签约与颁奖现场",
           photoSize: "900×500"
         },
@@ -208,7 +208,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "全栈交付",
           title: "互联网大会分享全栈交付",
           body: "7月中国互联网大会openvela论坛，润芯微分享一体化全栈交付实践；Gemini-S1与RideBrain M4亮相展台，方案覆盖AI多模态、本地Agent、智慧面板与教学实训。",
-          image: "assets/photos/custom_internet_conf.jpg",
+          image: "assets/cards/card_4_3.jpg?v=8",
           photoNote: "中国互联网大会润芯微展台现场",
           photoSize: "900×500"
         },
@@ -217,7 +217,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "助力首届大赛顺利举行",
           title: "开发者大赛与生态论坛",
           body: "助力首届openvela AI硬件开发者大赛\n吸引700余支队伍、1200余名开发者\n润芯微以四场系列直播护航\n并凭借智慧家庭作品\n获「创新黑马奖」与「生态潜力奖」",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/四-4_openvela开发者大赛/163_openvela生态论坛获奖_02.jpg",
+          image: "assets/cards/card_4_4.jpg?v=8",
           photoNote: "openvela 开发者大赛直播与颁奖现场",
           photoSize: "900×500"
         }
@@ -237,7 +237,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "CNAS L26313",
           title: "CNAS 实验室认可",
           body: "检测中心获CNAS实验室认可（CNAS L26313），达ISO/IEC 17025:2017国际标准，认可结果在全球100多个国家和地区互认，为车载电子全球化交付背书。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/五-1_CNAS实验室认可/163_CNAS实验室认可_01.jpg",
+          image: "assets/cards/card_5_1.jpg?v=8",
           photoFit: "contain",
           photoNote: "CNAS 实验室认可证书与检测中心",
           photoSize: "900×500"
@@ -247,7 +247,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "CMMI 5 级",
           title: "CMMI 5 与生成式 AI 登记",
           body: "通过CMMI 5级认证\n全球仅约10%的CMMI认证企业达到5级\n「知润端侧模型服务」\n完成江苏省生成式人工智能服务登记\n有效期至2029年8月",
-          image: "assets/photos/custom_cmmi5_cert.jpg",
+          image: "assets/cards/card_5_2.jpg?v=8",
           photoNote: "CMMI 5 级证书与生成式 AI 登记公告",
           photoSize: "900×500"
         },
@@ -256,7 +256,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "五项认证",
           title: "ISO 五项体系再认证",
           body: "通过ISO 9001、14001、45001三体系\n及ISO/IEC 20000-1、27001双信息体系\n共五项再认证，有效期延续至2028年\n嵌入式软件开发过程管理持续获国际标准验证",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/五-3_ISO五项体系再认证/163_ISO五项体系_01.jpg",
+          image: "assets/cards/card_5_3.jpg?v=8",
           photoFit: "contain",
           photoNote: "ISO 五项体系认证证书组合",
           photoSize: "900×500"
@@ -266,7 +266,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "金球奖 · 金辑奖",
           title: "年度权威荣誉榜单",
           body: "悦行200获高工金球奖·年度技术突破奖，悦行200-Pro获金辑奖最佳实践应用奖；公司获评江苏省AI终端十大新锐企业、入选2026年度ICCE产业创新实践案例，获得ICCOA卓越支撑伙伴奖等年度认可。",
-          image: "assets/photos/custom_gaogong_award.jpg",
+          image: "assets/cards/card_5_4.jpg?v=8",
           photoNote: "2026 年度主要奖项证书与奖杯合集",
           photoSize: "900×500"
         }
@@ -286,7 +286,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "119 名师生",
           title: "润芯微教育金暖心颁奖",
           body: "1月、12月两场「润芯微教育金」颁奖相继举行，2025—2026学年119名师生获表彰；并在重庆永川中学设立奖教奖学专项基金，持续支持科创人才成长。",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/六-1_润芯微教育金颁奖/163_2025-2026教育金颁奖_01.jpg",
+          image: "assets/cards/card_6_1.jpg?v=8",
           photoNote: "润芯微教育金颁奖仪式现场合影",
           photoSize: "900×500"
         },
@@ -295,7 +295,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "零故障",
           title: "护航 APEC 贸易部长会议",
           body: "5月APEC贸易部长会议在苏州举行\n润芯微作为官方供应商\n提供全栈国产化自研移动会议系统\n含全景驾驶舱、会务组织等四大模块\n全程零异常、零故障运行",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/六-2_APEC贸易部长会议技术保障/163_APEC技术保障_01.jpg",
+          image: "assets/cards/card_6_2.jpg?v=8",
           photoNote: "APEC 贸易部长会议技术保障现场",
           photoSize: "900×500"
         },
@@ -304,7 +304,7 @@ window.ANNUAL_REVIEW_DATA = {
           date: "唯一受邀科技企业",
           title: "端侧 AI 对话“未来江南”",
           body: "12月，AI苏州年度大会\n分享端云一体实践与断网可运行的AI Box\n首届环秀湖双年展上\n润芯微作为唯一受邀科技企业\n展示AI座舱与端侧AI产品",
-          image: "assets/photos/润芯微科技2026年度回顾_配图合集/六-3_环秀湖双年展与AIBox/163_AI苏州AIBox_01.jpg",
+          image: "assets/cards/card_6_3.jpg?v=8",
           photoNote: "环秀湖双年展润芯微展区与 AI Box",
           photoSize: "900×500"
         }
