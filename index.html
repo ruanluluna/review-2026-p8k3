@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>润芯微 2026 年度回顾 · 全域智能，基座成势</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --font-sans: "Source Han Sans SC", "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC", sans-serif;
+    --brand-blue: #0D3B8E;
+    --brand-bright: #1E63D6;
+    --ice-cyan: #5CC8FF;
+    --dawn-gold: #E8AE4C;
+    --ink-dark: #0F2347;
+    --ink-body: #3A4D6B;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: #0A1D42;
+    color: #FFFFFF;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding-bottom: 60px;
+  }
+
+  /* =========================================================
+     PREVIEW TOOLBAR (Auto-hidden in export mode)
+     ========================================================= */
+  .preview-toolbar {
+    position: sticky;
+    top: 14px;
+    z-index: 999;
+    margin: 16px auto 20px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(8, 28, 68, 0.86);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(140, 206, 255, 0.34);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .toolbar-label { color: rgba(255, 255, 255, 0.78); margin-right: 4px; }
+  .hero-btn {
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .hero-btn:hover { background: rgba(124, 200, 255, 0.2); }
+  .hero-btn.active {
+    background: linear-gradient(135deg, #2B7CFF, #144DB8);
+    border-color: rgba(180, 225, 255, 0.8);
+    color: #FFFFFF;
+    font-weight: 500;
+  }
+
+  /* =========================================================
+     MAIN CANVAS (540px logical -> @2x = 1080px)
+     ========================================================= */
+  .canvas {
+    width: 540px;
+    background: #0B2E6E;
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+  }
+
+  body.export-mode { background: #0B2E6E; padding: 0; display: block; }
+  body.export-mode .preview-toolbar { display: none !important; }
+  body.export-mode .canvas { box-shadow: none; margin: 0; }
+  body.export-single-card .canvas { background: transparent; }
+
+  /* =========================================================
+     SHARED FULL-BLEED SCENIC BACKDROP LAYER
+     ========================================================= */
+  .scenic-section {
+    position: relative;
+    overflow: hidden;
+  }
+  .scenic-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 16%, #000 28%, #000 72%, rgba(0,0,0,0.85) 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.85) 16%, #000 28%, #000 72%, rgba(0,0,0,0.85) 84%, transparent 100%);
+  }
+  .scenic-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .scenic-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* =========================================================
+     SLICE 01: HERO SECTION (540 x 960)
+     ========================================================= */
+  .hero-section {
+    position: relative;
+    width: 540px;
+    height: 960px;
+    overflow: hidden;
+    background: #0A2B66;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;
+  }
+  .hero-scrim-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 36%;
+    background: linear-gradient(180deg, rgba(10, 43, 102, 0.24) 0%, rgba(10, 43, 102, 0.04) 60%, rgba(10, 43, 102, 0) 100%);
+    z-index: 2;
+  }
+  .hero-scrim-bottom {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 22%;
+    background: linear-gradient(0deg, #0B2F70 0%, rgba(11, 47, 112, 0.65) 45%, rgba(11, 47, 112, 0) 100%);
+    z-index: 2;
+  }
+  .hero-content {
+    position: relative; z-index: 3; width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .brand-logo { filter: brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.25)); display: block; }
+
+  .hero-layout-a .brand-logo { width: 96px; margin-top: 52px; }
+  .hero-layout-a .eyebrow { margin-top: 44px; font-size: 12px; font-weight: 300; letter-spacing: 0.44em; text-indent: 0.44em; color: rgba(245, 212, 155, 0.94); }
+  .hero-layout-a .main-title { margin-top: 16px; font-size: 46px; font-weight: 300; letter-spacing: 0.26em; text-indent: 0.26em; line-height: 1.32; text-align: center; color: #FFFFFF; text-shadow: 0 6px 28px rgba(7, 18, 38, 0.4); }
+  .hero-layout-a .divider { margin-top: 18px; width: 44px; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(245, 199, 122, 0.92), transparent); }
+  .hero-layout-a .sub-title { margin-top: 16px; font-size: 17px; font-weight: 400; letter-spacing: 0.28em; text-indent: 0.28em; color: rgba(255, 255, 255, 0.96); text-shadow: 0 2px 12px rgba(10, 43, 102, 0.45); }
+
+  .hero-layout-b .brand-logo { width: 92px; margin-top: 48px; }
+  .hero-layout-b .sub-en { margin-top: 22px; font-size: 12px; font-weight: 400; letter-spacing: 0.36em; text-indent: 0.36em; color: rgba(245, 212, 155, 0.92); }
+  .hero-layout-b .giant-year-wrap { position: relative; margin-top: 12px; display: flex; flex-direction: column; align-items: center; line-height: 0.84; }
+  .hero-layout-b .year-row { font-size: 146px; font-weight: 900; letter-spacing: 0.04em; background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(212, 232, 255, 0.78) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 8px 28px rgba(4, 15, 38, 0.3)); }
+  .hero-layout-b .year-row.row-2 { margin-top: 4px; opacity: 0.88; }
+  .hero-layout-b .mid-ribbon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 8px 26px; background: rgba(10, 43, 102, 0.68); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.42); border-radius: 999px; white-space: nowrap; }
+  .hero-layout-b .mid-ribbon-text { font-size: 16px; font-weight: 500; letter-spacing: 0.28em; text-indent: 0.28em; color: #FFFFFF; }
+
+  .hero-layout-c .brand-logo { width: 98px; margin-top: 52px; }
+  .hero-layout-c .title-block { margin-top: 52px; display: flex; flex-direction: column; align-items: center; }
+  .hero-layout-c .main-title { font-size: 52px; font-weight: 700; letter-spacing: 0.22em; text-indent: 0.22em; line-height: 1.28; text-align: center; background: linear-gradient(180deg, #FFFFFF 35%, #DCF0FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 6px 22px rgba(10, 43, 102, 0.35)); }
+  .hero-layout-c .sub-title { margin-top: 18px; font-size: 18px; font-weight: 400; letter-spacing: 0.28em; text-indent: 0.28em; color: rgba(255, 255, 255, 0.94); }
+  .hero-layout-c .tech-line { margin-top: 22px; display: flex; align-items: center; gap: 12px; }
+  .hero-layout-c .tech-line::before, .hero-layout-c .tech-line::after { content: ""; width: 46px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85)); }
+  .hero-layout-c .tech-line::after { background: linear-gradient(270deg, transparent, rgba(255, 255, 255, 0.85)); }
+  .hero-layout-c .tech-line span { font-size: 11px; font-weight: 500; letter-spacing: 0.34em; text-indent: 0.34em; color: rgba(255, 255, 255, 0.94); text-shadow: 0 2px 10px rgba(10, 43, 102, 0.4); }
+
+  .hero-bottom-quote { position: absolute; bottom: 90px; font-size: 13px; font-weight: 300; letter-spacing: 0.22em; text-indent: 0.22em; color: rgba(220, 236, 255, 0.88); }
+  .scroll-cue { position: absolute; bottom: 34px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .scroll-cue-text { font-size: 10px; font-weight: 400; letter-spacing: 0.34em; text-indent: 0.34em; color: rgba(255, 255, 255, 0.65); }
+  .scroll-arrows { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .scroll-arrows span { display: block; width: 9px; height: 9px; border-right: 1.5px solid rgba(255, 255, 255, 0.8); border-bottom: 1.5px solid rgba(255, 255, 255, 0.8); transform: rotate(45deg); }
+  .scroll-arrows span:first-child { opacity: 0.45; }
+
+  /* =========================================================
+     SLICE 02: PROLOGUE — 真实波光全图底 + 交错对话气泡 + 核心数据锚点
+     ========================================================= */
+  .prologue-section {
+    padding: 52px 26px 88px;
+  }
+  .prologue-section .scenic-bg {
+    object-position: center bottom;
+    filter: brightness(0.95) saturate(1.12);
+  }
+  .prologue-section .scenic-overlay {
+    background: linear-gradient(
+      180deg,
+      #0B2F70 0%,
+      rgba(14, 56, 134, 0.68) 26%,
+      rgba(16, 64, 152, 0.64) 68%,
+      rgba(140, 185, 242, 0.85) 88%,
+      #EAF3FF 100%
+    );
+  }
+  .prologue-eyebrow {
+    text-align: center; font-size: 11px; font-weight: 500;
+    letter-spacing: 0.34em; text-indent: 0.34em; color: #FFE1A6; margin-bottom: 18px;
+  }
+  .prologue-lead {
+    text-align: center; font-size: 14.5px; font-weight: 400; line-height: 2.05;
+    color: rgba(255, 255, 255, 0.95); letter-spacing: 0.06em; margin-bottom: 24px;
+    text-shadow: 0 2px 12px rgba(8, 28, 68, 0.35);
+  }
+  .overview-text {
+    font-size: 13.5px; font-weight: 400; line-height: 1.85; color: var(--ink-body);
+    text-align: left; text-wrap: pretty;
+  }
+  .overview-text + .overview-text {
+    margin-top: 10px;
+  }
+
+  /* 参考海天案例：交错对话气泡视觉节奏 */
+  .dialogue-bubbles {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 28px;
+  }
+  .bubble-row {
+    display: flex;
+  }
+  .bubble-row.right { justify-content: flex-end; }
+  .bubble-chip {
+    max-width: 94%;
+    padding: 11px 20px;
+    border-radius: 14px;
+    font-size: 13.2px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 1.65;
+    box-shadow: 0 10px 24px rgba(8, 30, 74, 0.25);
+  }
+  .bubble-chip.glass {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #FFFFFF;
+    border-bottom-left-radius: 4px;
+  }
+  .bubble-chip.solid {
+    width: 92%;
+    background: #FFFFFF;
+    color: var(--brand-blue);
+    font-weight: 700;
+    border-bottom-right-radius: 4px;
+  }
+
+  /* 地平线同款：无边框巨型发光斜体数字 + 右侧叠排单位说明 + 底部 V 形科技折线 */
+  .kpi-showcase {
+    margin: 34px 0 24px;
+    padding: 8px 0 24px;
+  }
+  .kpi-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 0 2px;
+  }
+  .kpi-item {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+  }
+  .kpi-num {
+    display: inline-block;
+    font-size: 40px;
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1.08;
+    padding: 4px 8px 4px 2px;
+    letter-spacing: -0.03em;
+    background: linear-gradient(180deg, #FFFFFF 12%, #9EE4FF 58%, #4BA6FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 6px 18px rgba(45, 165, 255, 0.45));
+  }
+  .kpi-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-bottom: 6px;
+    gap: 3px;
+  }
+  .kpi-unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: #9EE4FF;
+    line-height: 1;
+    letter-spacing: 0.02em;
+  }
+  .kpi-label {
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(240, 248, 255, 0.92);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .kpi-v-divider {
+    width: 100%;
+    height: 14px;
+    margin-top: 22px;
+    display: block;
+  }
+
+  /* 通透白卡片承接全年概览，自然引向下一段亮色视觉 */
+  .overview-card {
+    padding: 24px 24px 26px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 18px 42px rgba(13, 59, 142, 0.18);
+  }
+  .overview-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .overview-bar { width: 4px; height: 16px; border-radius: 2px; background: linear-gradient(180deg, #1E63D6, #5CC8FF); }
+  .overview-title { font-size: 16.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink-dark); }
+  .overview-en { font-size: 10px; font-weight: 500; letter-spacing: 0.2em; color: #6B84AD; margin-left: auto; }
+
+  /* =========================================================
+     CHAPTER BLOCKS — 全图底 + 蓝白/蓝金明暗节奏交替
+     ========================================================= */
+  .chapter-block {
+    position: relative;
+    padding-top: 24px;
+    padding-bottom: 110px;
+  }
+
+  /* 浅色通透天蓝全图底（顶部 100% 匹配 #EAF3FF，主体全浅蓝保证底部页码清晰，最末 12% 平滑过渡进下一章深蓝 #0E3885） */
+  .chapter-block.theme-light {
+    background: linear-gradient(
+      180deg,
+      #EAF3FF 0%,
+      #DFEEFF 80%,
+      #7BA8E4 90%,
+      #2A5FB5 96%,
+      #0E3885 100%
+    );
+  }
+  .chapter-block.theme-light .scenic-bg {
+    opacity: 0.3;
+    filter: saturate(1.15) contrast(1.02);
+  }
+  .chapter-block.theme-light .scenic-overlay {
+    background: linear-gradient(
+      180deg,
+      #EAF3FF 0%,
+      rgba(234, 243, 255, 0.56) 18%,
+      rgba(218, 236, 255, 0.44) 76%,
+      rgba(102, 152, 224, 0.68) 90%,
+      rgba(24, 74, 162, 0.94) 96%,
+      #0E3885 100%
+    );
+  }
+  .chapter-block.theme-light .part-no {
+    background: linear-gradient(135deg, #1A5FD4 0%, #0D3B8E 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .chapter-block.theme-light .part-en { color: #5474A8; }
+  .chapter-block.theme-light .chapter-title { color: #0B2559; }
+  .chapter-block.theme-light .chapter-lead { color: #36507A; }
+  .chapter-block.theme-light .chapter-watermark { color: rgba(20, 82, 188, 0.075); }
+  .chapter-block.theme-light .swipe-hint-pill {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(30, 99, 214, 0.22);
+    color: #164DA8;
+    box-shadow: 0 4px 14px rgba(13, 59, 142, 0.08);
+  }
+  .chapter-block.theme-light .swipe-nav-btn {
+    background: #FFFFFF;
+    border: 1px solid rgba(30, 99, 214, 0.22);
+    color: #144DB8;
+    box-shadow: 0 4px 12px rgba(13, 59, 142, 0.1);
+  }
+
+  /* 饱满蓝调实景全图底（顶部 100% 匹配 #0E3885，主体全深蓝保证文字清晰，最末 12% 晨雾提亮自然融进下一章浅蓝 #EAF3FF） */
+  .chapter-block.theme-scenic {
+    background: linear-gradient(
+      180deg,
+      #0E3885 0%,
+      #1448A2 78%,
+      #5B92DC 89%,
+      #BCD8FA 96%,
+      #EAF3FF 100%
+    );
+  }
+  .chapter-block.theme-scenic .scenic-bg {
+    opacity: 0.95;
+    filter: brightness(0.94) saturate(1.1);
+  }
+  .chapter-block.theme-scenic .scenic-overlay {
+    background: linear-gradient(
+      180deg,
+      #0E3885 0%,
+      rgba(16, 62, 146, 0.52) 20%,
+      rgba(16, 62, 146, 0.44) 76%,
+      rgba(95, 148, 222, 0.74) 89%,
+      rgba(204, 226, 252, 0.94) 96%,
+      #EAF3FF 100%
+    );
+  }
+  /* Part 06 收尾前章：顶部匹配 #0E3885，底部丝滑承接尾声 #0E3782 */
+  .chapter-block.theme-warm {
+    padding-bottom: 64px;
+    background: linear-gradient(180deg, #0E3885 0%, #164DA8 52%, #0E3782 100%);
+  }
+  .chapter-block.theme-warm .scenic-bg {
+    opacity: 0.96;
+    filter: brightness(0.98) saturate(1.12);
+  }
+  .chapter-block.theme-warm .scenic-overlay {
+    background: linear-gradient(
+      180deg,
+      #0E3885 0%,
+      rgba(20, 70, 154, 0.46) 24%,
+      rgba(20, 68, 148, 0.46) 72%,
+      #0E3782 100%
+    );
+  }
+  .chapter-block.theme-scenic .part-no,
+  .chapter-block.theme-warm .part-no {
+    background: linear-gradient(135deg, #9EE0FF 0%, #FFFFFF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .chapter-block.theme-warm .part-no {
+    background: linear-gradient(135deg, #FFE4A8 0%, #FFFFFF 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .chapter-block.theme-scenic .part-en,
+  .chapter-block.theme-warm .part-en { color: rgba(220, 238, 255, 0.78); }
+  .chapter-block.theme-scenic .chapter-title,
+  .chapter-block.theme-warm .chapter-title { color: #FFFFFF; text-shadow: 0 4px 18px rgba(8, 28, 70, 0.35); }
+  .chapter-block.theme-scenic .chapter-lead,
+  .chapter-block.theme-warm .chapter-lead { color: rgba(240, 247, 255, 0.92); }
+  .chapter-block.theme-scenic .chapter-watermark,
+  .chapter-block.theme-warm .chapter-watermark { color: rgba(255, 255, 255, 0.1); }
+  .chapter-block.theme-scenic .swipe-hint-pill,
+  .chapter-block.theme-warm .swipe-hint-pill {
+    background: rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #FFFFFF;
+  }
+  .chapter-block.theme-scenic .swipe-nav-btn,
+  .chapter-block.theme-warm .swipe-nav-btn {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    color: #FFFFFF;
+  }
+
+  /* 章节头排版 + 极氪式左右交替律动 + 巨型背景数字水印 */
+  .chapter-head {
+    position: relative;
+    padding: 40px 32px 22px;
+  }
+  .chapter-block.align-right .chapter-head {
+    text-align: right;
+  }
+  .chapter-block.align-right .part-meta {
+    justify-content: flex-end;
+  }
+  .chapter-block.align-right .chapter-watermark {
+    right: auto;
+    left: 22px;
+  }
+  .station-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 3px rgba(124, 210, 255, 0.28);
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .chapter-watermark {
+    position: absolute;
+    top: 10px;
+    right: 22px;
+    font-size: 112px;
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    letter-spacing: -0.04em;
+  }
+  .part-meta { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .part-no { font-size: 21px; font-weight: 700; font-style: italic; letter-spacing: 0.04em; }
+  .part-en { font-size: 10.5px; font-weight: 500; letter-spacing: 0.24em; }
+  .chapter-title { font-size: 29px; font-weight: 700; letter-spacing: 0.06em; line-height: 1.25; margin-bottom: 11px; }
+  .chapter-lead { font-size: 13.8px; font-weight: 400; line-height: 1.78; position: relative; z-index: 2; }
+
+  .swipe-hint-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 32px 14px;
+  }
+  .swipe-hint-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 13px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 500; letter-spacing: 0.06em;
+  }
+  .swipe-nav-btns { display: flex; gap: 7px; }
+  .swipe-nav-btn {
+    width: 28px; height: 28px; border-radius: 50%; font-size: 14px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s ease;
+  }
+  .swipe-nav-btn:hover { transform: scale(1.06); }
+
+  /* =========================================================
+     EDITORIAL POLAROID & DASHED-PATH STORY CARDS (极氪同款开放式画册设计)
+     ========================================================= */
+  .cards-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 28px 18px;
+    scrollbar-width: none;
+  }
+  .cards-track::-webkit-scrollbar { display: none; }
+
+  .story-card {
+    position: relative;
+    flex: 0 0 468px;
+    scroll-snap-align: center;
+    padding: 18px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    /* 彻底告别呆板白方框：开放式通透画册排布 */
+    background: transparent;
+  }
+
+  /* 贯穿卡片的优雅弧形虚线动线 SVG */
+  .card-dashed-path {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .theme-light .card-dashed-path path { stroke: rgba(20, 82, 188, 0.34); }
+  .theme-light .card-dashed-path circle { fill: #1E63D6; }
+  .theme-scenic .card-dashed-path path,
+  .theme-warm .card-dashed-path path { stroke: rgba(255, 255, 255, 0.42); }
+  .theme-scenic .card-dashed-path circle,
+  .theme-warm .card-dashed-path circle { fill: #FFE1A6; }
+
+  /* 标题与折线区（右对齐或精致层次排布） */
+  .editorial-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    padding-right: 4px;
+    margin-bottom: 14px;
+  }
+  .editorial-top-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .editorial-num-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .theme-light .editorial-num-tag {
+    background: rgba(30, 99, 214, 0.12);
+    color: #164DA8;
+    border: 1px solid rgba(30, 99, 214, 0.25);
+  }
+  .theme-scenic .editorial-num-tag,
+  .theme-warm .editorial-num-tag {
+    background: rgba(255, 255, 255, 0.14);
+    color: #FFE4AC;
+    border: 1px solid rgba(255, 228, 172, 0.38);
+  }
+  .editorial-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+  .theme-light .editorial-title { color: #0B2559; }
+  .theme-scenic .editorial-title,
+  .theme-warm .editorial-title { color: #FFFFFF; text-shadow: 0 2px 14px rgba(6, 22, 58, 0.4); }
+
+  .editorial-date {
+    font-size: 11.5px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+  .theme-light .editorial-date { color: #5474A8; }
+  .theme-scenic .editorial-date,
+  .theme-warm .editorial-date { color: rgba(220, 238, 255, 0.8); }
+
+  /* 极氪同款：带小尖峰的彩色细折线 */
+  .editorial-zigzag {
+    width: 240px;
+    height: 10px;
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* 引号通透正文区 */
+  .editorial-quote-box {
+    position: relative;
+    z-index: 2;
+    padding: 6px 26px 10px 34px;
+    margin-bottom: 18px;
+  }
+  .quote-mark {
+    position: absolute;
+    font-family: Georgia, serif;
+    font-size: 42px;
+    line-height: 1;
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+  }
+  .quote-mark.open { top: -8px; left: 4px; }
+  .quote-mark.close { bottom: -16px; right: 4px; }
+  .theme-light .quote-mark { color: rgba(30, 99, 214, 0.22); }
+  .theme-scenic .quote-mark,
+  .theme-warm .quote-mark { color: rgba(255, 255, 255, 0.26); }
+
+  .editorial-text {
+    font-size: 13.5px;
+    font-weight: 400;
+    line-height: 1.88;
+    text-align: left;
+    text-wrap: pretty;
+    letter-spacing: 0.03em;
+  }
+  .editorial-text + .editorial-text {
+    margin-top: 8px;
+  }
+  .theme-light .editorial-text {
+    color: #1A335C;
+  }
+  .theme-scenic .editorial-text,
+  .theme-warm .editorial-text {
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 1px 10px rgba(8, 28, 68, 0.42);
+  }
+
+  /* 下方倾斜白色拍立得相框（Polaroid Frame） */
+  .polaroid-wrap {
+    position: relative;
+    z-index: 3;
+    padding: 6px 6px 4px;
+    margin-top: auto;
+  }
+  .polaroid-frame {
+    position: relative;
+    background: #FFFFFF;
+    padding: 7px 7px 12px;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(6, 24, 62, 0.32), 0 4px 12px rgba(6, 24, 62, 0.16);
+    transform: rotate(-1.5deg);
+    transition: transform 0.28s ease;
+  }
+  .story-card.tilt-right .polaroid-frame {
+    transform: rotate(1.4deg);
+  }
+  .story-card:hover .polaroid-frame {
+    transform: rotate(0deg) scale(1.01);
+  }
+  .card-photo-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 5;
+    overflow: hidden;
+    background: #0E3A8A;
+    border-radius: 2px;
+  }
+  .card-photo-img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    position: relative; z-index: 1;
+  }
+  .card-photo-img.fit-contain {
+    object-fit: contain; padding: 6px 14px;
+    filter: drop-shadow(0 6px 16px rgba(4, 15, 42, 0.35));
+  }
+  .card-photo-blur-bg {
+    position: absolute; inset: -12px; width: calc(100% + 24px); height: calc(100% + 24px);
+    object-fit: cover; filter: blur(18px) brightness(0.75) saturate(1.1); z-index: 0;
+  }
+
+  /* 极氪同款：浮在照片上的亮蓝小气泡标签 */
+  .photo-floating-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 4;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #257CFF, #1656C8);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    box-shadow: 0 6px 16px rgba(15, 62, 148, 0.38);
+  }
+  .photo-floating-pill::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 16px;
+    width: 8px;
+    height: 8px;
+    background: #1B62D6;
+    transform: rotate(45deg);
+  }
+
+  /* 底部极简页码进度条 */
+  .card-footer-meta {
+    position: relative;
+    z-index: 3;
+    margin-top: 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.12em;
+    padding: 0 6px;
+  }
+  .theme-light .card-footer-meta { color: #5474A8; }
+  .theme-scenic .card-footer-meta,
+  .theme-warm .card-footer-meta { color: rgba(220, 238, 255, 0.78); }
+  .card-progress-dots { display: flex; gap: 5px; align-items: center; }
+  .theme-light .card-progress-dots span { width: 6px; height: 4px; border-radius: 2px; background: rgba(20, 82, 188, 0.2); }
+  .theme-light .card-progress-dots span.active { width: 20px; background: #1E63D6; }
+  .theme-scenic .card-progress-dots span,
+  .theme-warm .card-progress-dots span { width: 6px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.28); }
+  .theme-scenic .card-progress-dots span.active { width: 20px; background: #7CD2FF; }
+  .theme-warm .card-progress-dots span.active { width: 20px; background: #FFE1A6; }
+
+  /* Standalone Card Export Stage (全图底无硬框单页画册导出) */
+  .standalone-card-stage {
+    position: relative;
+    width: 540px;
+    padding: 24px 24px 26px;
+    overflow: hidden;
+    background: #DCEBFF;
+  }
+  .standalone-card-stage.stage-dark { background: #0E3885; }
+  .standalone-card-stage .story-card {
+    position: relative; z-index: 2; flex: none; width: 100%; min-height: 560px;
+  }
+
+  /* =========================================================
+     SLICE LAST: OUTRO — 暖金晨曦海天全图底 + 全员大合照平滑融图
+     ========================================================= */
+  .outro-section {
+    padding-top: 48px;
+    background: linear-gradient(180deg, #0E3782 0%, #1C58B8 38%, #5995DC 68%, #A7CBF0 100%);
+  }
+  .outro-section .scenic-bg { display: none; }
+  .outro-section .scenic-overlay { display: none; }
+  .outro-inner { padding: 0 36px 46px; text-align: center; position: relative; z-index: 3; }
+  .outro-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0.36em; text-indent: 0.36em; color: #FFE1A6; margin-bottom: 14px; }
+  .outro-title { font-size: 30px; font-weight: 700; letter-spacing: 0.1em; text-indent: 0.1em; color: #FFFFFF; margin-bottom: 22px; text-shadow: 0 4px 18px rgba(8, 28, 70, 0.35); }
+  .outro-paragraphs { display: flex; flex-direction: column; gap: 18px; }
+  .outro-stanza { display: flex; flex-direction: column; gap: 4px; }
+  .outro-stanza span {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.92;
+    color: rgba(255, 255, 255, 0.94);
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 10px rgba(8, 28, 70, 0.3);
+  }
+  .outro-stanza.closing span {
+    font-weight: 500;
+    color: #FFE6B5;
+  }
+
+  .group-photo-wrap {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    margin-top: -64px;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .group-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 78%;
+    display: block;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 16%, rgba(0, 0, 0, 0.82) 34%, #000 50%, #000 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.25) 16%, rgba(0, 0, 0, 0.82) 34%, #000 50%, #000 100%);
+  }
+  .group-photo-placeholder {
+    width: 100%; height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 24px;
+    background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(8px);
+  }
+  .group-photo-placeholder::before {
+    content: ""; position: absolute; inset: 20px 32px; border-radius: 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.38);
+  }
+  .placeholder-code {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.18em; color: #FFE1A6;
+    padding: 3px 12px; border-radius: 999px; background: rgba(10, 43, 102, 0.6);
+    border: 1px solid rgba(255, 225, 166, 0.45); margin-bottom: 10px;
+  }
+  .placeholder-note { font-size: 14px; font-weight: 500; color: #FFFFFF; }
+  .placeholder-size { margin-top: 6px; font-size: 11.5px; color: rgba(220, 238, 255, 0.8); }
+
+  .footer-signoff {
+    position: relative; z-index: 2;
+    background: #09255A;
+    padding: 24px 34px 44px;
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 9px;
+  }
+  .footer-logo { width: 84px; filter: brightness(0) invert(1); opacity: 0.94; margin-bottom: 4px; }
+  .footer-company { font-size: 13.5px; font-weight: 500; letter-spacing: 0.14em; color: rgba(255, 255, 255, 0.92); }
+  .footer-slogan { font-size: 11.5px; font-weight: 400; letter-spacing: 0.24em; color: #FFE1A6; }
+</style>
+</head>
+<body>
+
+<div class="preview-toolbar" id="previewToolbar">
+  <span class="toolbar-label">首屏底图切换：</span>
+  <button class="hero-btn" data-hero="a" onclick="switchHero('a')">方案 A · 蓝调帆船</button>
+  <button class="hero-btn" data-hero="b" onclick="switchHero('b')">方案 B · 蓝调灯塔</button>
+  <button class="hero-btn" data-hero="c" onclick="switchHero('c')">方案 C · 蓝调雪山</button>
+</div>
+
+<main class="canvas" id="appCanvas"></main>
+
+<script src="content.js"></script>
+<script>
+  const DATA = window.ANNUAL_REVIEW_DATA;
+  const params = new URLSearchParams(window.location.search);
+  const exportMode = params.get("export");
+  const exportId = params.get("id");
+  let currentHero = params.get("hero") || DATA.defaultHero || "c";
+
+  const HERO_BGS = {
+    a: "assets/hero_a_v3.jpg",
+    b: "assets/hero_b_v3.jpg",
+    c: "assets/hero_c_v3.jpg"
+  };
+
+  // 为 6 个板块分配各自的真实全幅实景底图 + 明暗交替视觉节奏（彻底告别单一呆板蓝底！）
+  const CHAPTER_VISUALS = {
+    "part-01": { theme: "theme-light",  bg: "assets/hero_a_bright.jpg", pos: "center 35%" },
+    "part-02": { theme: "theme-scenic", bg: "assets/hero_c_v3.jpg",     pos: "center 55%" },
+    "part-03": { theme: "theme-light",  bg: "assets/hero_c_bright.jpg", pos: "center 60%" },
+    "part-04": { theme: "theme-scenic", bg: "assets/hero_a_v3.jpg",     pos: "center 65%" },
+    "part-05": { theme: "theme-light",  bg: "assets/hero_b_bright.jpg", pos: "center 40%" },
+    "part-06": { theme: "theme-warm",   bg: "assets/hero_b_v3.jpg",     pos: "center 50%" }
+  };
+
+  function renderHeroHTML(mode) {
+    const h = DATA.hero;
+    const bg = HERO_BGS[mode] || HERO_BGS.c;
+    const quote = h.quotes[mode] || h.quotes.c;
+
+    let inner = "";
+    if (mode === "a") {
+      inner = `
+        <img class="brand-logo" src="assets/logo.png" alt="${h.brandName}">
+        <div class="eyebrow">${h.enTag}</div>
+        <h1 class="main-title">${h.titleLine1}<br>${h.titleLine2}</h1>
+        <div class="divider"></div>
+        <div class="sub-title">${h.subtitle}</div>
+      `;
+    } else if (mode === "b") {
+      inner = `
+        <img class="brand-logo" src="assets/logo.png" alt="${h.brandName}">
+        <div class="sub-en">${h.subtitle}</div>
+        <div class="giant-year-wrap">
+          <div class="year-row">20</div>
+          <div class="year-row row-2">26</div>
+          <div class="mid-ribbon">
+            <span class="mid-ribbon-text">${h.titleLine1} · ${h.titleLine2}</span>
+          </div>
+        </div>
+      `;
+    } else {
+      inner = `
+        <img class="brand-logo" src="assets/logo.png" alt="${h.brandName}">
+        <div class="title-block">
+          <h1 class="main-title">${h.titleLine1}<br>${h.titleLine2}</h1>
+          <div class="sub-title">${h.subtitle}</div>
+          <div class="tech-line"><span>${h.enTag}</span></div>
+        </div>
+      `;
+    }
+
+    return `
+      <section class="hero-section hero-layout-${mode}" id="slice-hero">
+        <img class="hero-bg" src="${bg}" alt="首屏底图">
+        <div class="hero-scrim-top"></div>
+        <div class="hero-scrim-bottom"></div>
+        <div class="hero-content">
+          ${inner}
+          <div class="hero-bottom-quote">${quote}</div>
+          <div class="scroll-cue">
+            <div class="scroll-cue-text">SCROLL</div>
+            <div class="scroll-arrows"><span></span><span></span></div>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderPrologueHTML() {
+    const p = DATA.prologue;
+    const themeHTML = p.themeLines.map(line => `<div>${line}</div>`).join("");
+    const highlightHTML = p.themeHighlightLines.join("，") + "。";
+    const overviewHTML = p.overviewParagraphs.map(t => `<p class="overview-text">${t}</p>`).join("");
+    return `
+      <section class="scenic-section prologue-section" id="slice-prologue">
+        <img class="scenic-bg" src="assets/hero_a_v3.jpg" alt="">
+        <div class="scenic-overlay"></div>
+        <div class="scenic-inner">
+          <div class="prologue-eyebrow">${p.eyebrow}</div>
+          <div class="prologue-lead">${themeHTML}</div>
+
+          <!-- 借鉴海天参考图：交错对话气泡，强化叙事节奏 -->
+          <div class="dialogue-bubbles">
+            <div class="bubble-row">
+              <div class="bubble-chip glass">以“芯片 + 操作系统 + AI”国产智能基座为锚</div>
+            </div>
+            <div class="bubble-row right">
+              <div class="bubble-chip solid">${highlightHTML}</div>
+            </div>
+          </div>
+
+          <!-- 借鉴地平线参考图：无边框巨型发光斜体数字 + 底部 V 形科技折线 -->
+          <div class="kpi-showcase">
+            <div class="kpi-strip">
+              <div class="kpi-item">
+                <span class="kpi-num">100</span>
+                <div class="kpi-meta">
+                  <span class="kpi-unit">万+</span>
+                  <span class="kpi-label">座舱累计上车</span>
+                </div>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">90</span>
+                <div class="kpi-meta">
+                  <span class="kpi-unit">%+</span>
+                  <span class="kpi-label">方案国产化率</span>
+                </div>
+              </div>
+              <div class="kpi-item">
+                <span class="kpi-num">5000</span>
+                <div class="kpi-meta">
+                  <span class="kpi-unit">+款</span>
+                  <span class="kpi-label">设备接入认证</span>
+                </div>
+              </div>
+            </div>
+            <svg class="kpi-v-divider" viewBox="0 0 488 14" fill="none">
+              <defs>
+                <linearGradient id="vLineGrad" x1="0" y1="0" x2="488" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#8CD8FF" stop-opacity="0"/>
+                  <stop offset="20%" stop-color="#8CD8FF" stop-opacity="0.7"/>
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                  <stop offset="80%" stop-color="#8CD8FF" stop-opacity="0.7"/>
+                  <stop offset="100%" stop-color="#8CD8FF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M 0 3 L 234 3 L 244 12 L 254 3 L 488 3" stroke="url(#vLineGrad)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderStoryCardHTML(sec, card, idx, total) {
+    const numStr = String(idx + 1).padStart(2, "0");
+    const totalStr = String(total).padStart(2, "0");
+    const tiltClass = idx % 2 === 1 ? "tilt-right" : "tilt-left";
+    const vis = CHAPTER_VISUALS[sec.id] || { theme: "theme-scenic" };
+    const isLight = vis.theme === "theme-light";
+    const zigColor = isLight
+      ? (sec.accent === "gold" ? "#D6942A" : "#1E63D6")
+      : (sec.accent === "warm" || sec.accent === "gold" ? "#F5C77A" : "#66CCFF");
+
+    const dots = Array.from({ length: total }, (_, i) =>
+      `<span class="${i === idx ? "active" : ""}"></span>`
+    ).join("");
+
+    const photoContent = card.image
+      ? (card.photoFit === "contain"
+          ? `<img class="card-photo-blur-bg" src="${card.image}" alt=""><img class="card-photo-img fit-contain" src="${card.image}" alt="${card.title}">`
+          : `<img class="card-photo-img" src="${card.image}" alt="${card.title}">`)
+      : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#fff;">待补图 ${card.code}</div>`;
+
+    return `
+      <article class="story-card ${tiltClass} accent-${sec.accent}">
+        <!-- 贯穿图文区的弧形虚线动线 -->
+        <svg class="card-dashed-path" viewBox="0 0 468 560" preserveAspectRatio="none" fill="none">
+          <path d="M 420 18 C 120 42, -10 180, 32 330 C 55 410, 120 460, 180 510"
+                stroke-width="1.35" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <circle cx="420" cy="18" r="3.5"/>
+        </svg>
+
+        <!-- 顶部杂志感标题 + 折线 -->
+        <header class="editorial-header">
+          <div class="editorial-top-meta">
+            <span class="editorial-num-tag">STORY ${numStr}</span>
+            <h3 class="editorial-title">${card.title}</h3>
+          </div>
+          <div class="editorial-date">${card.date}</div>
+          <svg class="editorial-zigzag" viewBox="0 0 240 10" fill="none">
+            <path d="M 0 8 L 204 8 L 214 2 L 222 8 L 240 8" stroke="${zigColor}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </header>
+
+        <!-- 大双引号通透正文区（按句号自动拆段，拒绝密密麻麻一整块） -->
+        <div class="editorial-quote-box">
+          <span class="quote-mark open">“</span>
+          ${card.body.split("。").filter(Boolean).map(s => `<p class="editorial-text">${s}。</p>`).join("")}
+          <span class="quote-mark close">”</span>
+        </div>
+
+        <!-- 下方倾斜白色拍立得相框 + 悬浮小气泡 -->
+        <div class="polaroid-wrap">
+          <div class="polaroid-frame">
+            <div class="card-photo-box">
+              <span class="photo-floating-pill">${card.date}</span>
+              ${photoContent}
+            </div>
+          </div>
+        </div>
+
+        <div class="card-footer-meta">
+          <span>${sec.partNo} · ${sec.title}</span>
+          <div class="card-progress-dots">${dots}</div>
+          <span>${numStr} / ${totalStr}</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderChapterHeadHTML(sec, secIdx) {
+    const wmNum = String(secIdx + 1).padStart(2, "0");
+    return `
+      <div class="chapter-head" id="slice-${sec.id}-head">
+        <div class="chapter-watermark">${wmNum}</div>
+        <div class="part-meta">
+          <span class="part-no"><span class="station-dot"></span>${sec.partNo}</span>
+          <span class="part-en">${sec.enTitle}</span>
+        </div>
+        <h2 class="chapter-title">${sec.cnIndex}、${sec.title}</h2>
+        <p class="chapter-lead">${sec.lead}</p>
+      </div>
+      <div class="swipe-hint-bar">
+        <span class="swipe-hint-pill">← 左右滑动查看本篇里程碑（共 ${sec.cards.length} 项） →</span>
+        <div class="swipe-nav-btns">
+          <button class="swipe-nav-btn" onclick="scrollTrack('${sec.id}', -1)" title="上一张">‹</button>
+          <button class="swipe-nav-btn" onclick="scrollTrack('${sec.id}', 1)" title="下一张">›</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderChapterHTML(sec, secIdx) {
+    const vis = CHAPTER_VISUALS[sec.id] || { theme: "theme-scenic", bg: "assets/hero_c_v3.jpg", pos: "center" };
+    const alignClass = secIdx % 2 === 1 ? "align-right" : "align-left";
+    const cardsHTML = sec.cards
+      .map((card, idx) => renderStoryCardHTML(sec, card, idx, sec.cards.length))
+      .join("");
+    return `
+      <section class="scenic-section chapter-block ${vis.theme} ${alignClass} accent-${sec.accent}" id="${sec.id}">
+        <img class="scenic-bg" src="${vis.bg}" style="object-position:${vis.pos};" alt="">
+        <div class="scenic-overlay"></div>
+        <div class="scenic-inner">
+          ${renderChapterHeadHTML(sec, secIdx)}
+          <div class="cards-track" id="track-${sec.id}">
+            ${cardsHTML}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function renderOutroHTML() {
+    const o = DATA.outro;
+    const stanzasHTML = o.stanzas
+      .map((lines, i) => {
+        const cls = i === o.stanzas.length - 1 ? "outro-stanza closing" : "outro-stanza";
+        return `<div class="${cls}">${lines.map(l => `<span>${l}</span>`).join("")}</div>`;
+      })
+      .join("");
+    const photoHTML = o.groupPhoto
+      ? `<img class="group-photo-img" src="${o.groupPhoto}" alt="润芯微2026全员大合照">`
+      : `
+        <div class="group-photo-placeholder">
+          <div class="placeholder-code">待补大合照</div>
+          <div class="placeholder-note">${o.groupPhotoNote}</div>
+          <div class="placeholder-size">放入照片后顶部自动平滑渐变融图</div>
+        </div>
+      `;
+
+    return `
+      <section class="scenic-section outro-section" id="slice-outro">
+        <img class="scenic-bg" src="assets/hero_a_bright.jpg" alt="">
+        <div class="scenic-overlay"></div>
+        <div class="scenic-inner">
+          <div class="outro-inner">
+            <div class="outro-eyebrow">${o.eyebrow}</div>
+            <h2 class="outro-title">${o.title}</h2>
+            <div class="outro-paragraphs">${stanzasHTML}</div>
+          </div>
+          <div class="group-photo-wrap">
+            ${photoHTML}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
+  function scrollTrack(secId, dir) {
+    const el = document.getElementById("track-" + secId);
+    if (el) el.scrollBy({ left: dir * 474, behavior: "smooth" });
+  }
+
+  function switchHero(mode) {
+    currentHero = mode;
+    renderApp();
+  }
+
+  function updateToolbarState() {
+    document.querySelectorAll(".hero-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.hero === currentHero);
+    });
+  }
+
+  function renderApp() {
+    const canvas = document.getElementById("appCanvas");
+
+    if (exportMode === "slice" && exportId) {
+      document.body.classList.add("export-mode");
+      if (exportId === "hero-prologue") {
+        canvas.innerHTML = renderHeroHTML(currentHero) + renderPrologueHTML();
+      } else if (exportId === "hero") {
+        canvas.innerHTML = renderHeroHTML(currentHero);
+      } else if (exportId === "prologue") {
+        canvas.innerHTML = renderPrologueHTML();
+      } else if (exportId === "outro") {
+        canvas.innerHTML = renderOutroHTML();
+      } else if (exportId === "chapters-1-2") {
+        canvas.innerHTML = renderChapterHTML(DATA.sections[0], 0) + renderChapterHTML(DATA.sections[1], 1);
+      } else if (exportId === "chapters-5-6") {
+        canvas.innerHTML = renderChapterHTML(DATA.sections[4], 4) + renderChapterHTML(DATA.sections[5], 5);
+      } else {
+        const idx = DATA.sections.findIndex(s => s.id === exportId);
+        if (idx >= 0) {
+          const sec = DATA.sections[idx];
+          const vis = CHAPTER_VISUALS[sec.id] || { theme: "theme-scenic", bg: "assets/hero_c_v3.jpg", pos: "center" };
+          canvas.innerHTML = `
+            <section class="scenic-section chapter-block ${vis.theme} accent-${sec.accent}" style="padding-bottom: 12px;">
+              <img class="scenic-bg" src="${vis.bg}" style="object-position:${vis.pos};" alt="">
+              <div class="scenic-overlay"></div>
+              <div class="scenic-inner">${renderChapterHeadHTML(sec, idx)}</div>
+            </section>
+          `;
+        }
+      }
+      return;
+    }
+
+    if (exportMode === "card" && exportId) {
+      document.body.classList.add("export-mode", "export-single-card");
+      const lastDash = exportId.lastIndexOf("-");
+      const secId = exportId.slice(0, lastDash);
+      const cardIdx = parseInt(exportId.slice(lastDash + 1), 10);
+      const sec = DATA.sections.find(s => s.id === secId);
+      if (sec && sec.cards[cardIdx]) {
+        const vis = CHAPTER_VISUALS[sec.id] || { theme: "theme-scenic", bg: "assets/hero_c_v3.jpg", pos: "center" };
+        const isDark = vis.theme !== "theme-light";
+        canvas.innerHTML = `
+          <div class="scenic-section standalone-card-stage ${isDark ? "stage-dark" : ""} ${vis.theme} accent-${sec.accent}">
+            <img class="scenic-bg" src="${vis.bg}" style="object-position:${vis.pos};opacity:${isDark ? 0.9 : 0.32};" alt="">
+            <div class="scenic-overlay" style="background:${isDark ? "rgba(13,53,126,0.58)" : "rgba(232,243,255,0.68)"};"></div>
+            ${renderStoryCardHTML(sec, sec.cards[cardIdx], cardIdx, sec.cards.length)}
+          </div>
+        `;
+      }
+      return;
+    }
+
+    canvas.innerHTML =
+      renderHeroHTML(currentHero) +
+      renderPrologueHTML() +
+      DATA.sections.map((sec, idx) => renderChapterHTML(sec, idx)).join("") +
+      renderOutroHTML();
+
+    updateToolbarState();
+  }
+
+  renderApp();
+</script>
+</body>
+</html>
